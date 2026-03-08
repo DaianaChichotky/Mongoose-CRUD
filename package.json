@@ -8,14 +8,22 @@
     "#utils": {
       "development": "./src/utils/index.ts",
       "default": "./dist/utils/index.js"
+    },
+    "#db": {
+      "development": "./src/db/index.ts",
+      "default": "./dist/db/index.js"
+    },
+    "#models": {
+      "development": "./src/models/index.ts",
+      "default": "./dist/models/index.js"
     }
   },
   "scripts": {
-    "dev": "node --watch --conditions development src/app.ts",
+    "dev": "node --env-file=.env.development.local --watch --conditions development src/app.ts",
     "prebuild": "rm -rf dist",
     "build": "tsc",
     "prestart": "npm run build",
-    "start": "node dist/app.js"
+    "start": "node --env-file=.env.production.local dist/app.js"
   },
   "keywords": [],
   "author": "",
@@ -23,5 +31,8 @@
   "devDependencies": {
     "@types/node": "^24.10.12",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "mongoose": "^9.2.4"
   }
 }
